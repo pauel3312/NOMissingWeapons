@@ -19,6 +19,13 @@ internal static class WeaponAmmoPatch
         return false;
     }
     
+    [HarmonyPostfix]
+    [UsedImplicitly]
+    internal static void AmmoGonePostfix(Weapon __instance)
+    {
+        __instance.weaponStation.AccountAmmo();
+    }
+    
     [UsedImplicitly]
     private static IEnumerable<MethodBase> TargetMethods()
     {
